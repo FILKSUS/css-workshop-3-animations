@@ -12,7 +12,50 @@
 /* ===== БЛОК A. Сюда — описания @keyframes (этапы 1-4) ===== */
 /* Добавляйте по одному сценарию: blink, pulse, slide, fade-in */
 
-/* ваши @keyframes здесь */
+/* Этап 1 — Мигание (.box-2) */
+@keyframes blink {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Этап 2 — Пульсация (.box-3) */
+@keyframes pulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}
+
+/* Этап 3 — Движение (.box-4) */
+@keyframes slide {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(30px);
+    }
+}
+
+/* Этап 4 — Плавное появление (.box-1) */
+@keyframes fade-in {
+    0% {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    35% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
 
 /* ===== Базовые статичные стили макета (менять не нужно) ===== */
@@ -61,11 +104,29 @@ body {
 /* .box-4 — Движение (этап 3)                                  */
 /* .box-1 — Плавное появление (этап 4)                         */
 
-/* ваши правила .box-N { animation: ...; } здесь */
+.box-1 {
+    animation: fade-in 0.9s ease-in-out infinite alternate;
+}
+
+.box-2 {
+    animation: blink 0.4s ease-in-out infinite alternate;
+}
+
+.box-3 {
+    animation: pulse 0.4s ease-in-out infinite alternate;
+}
+
+.box-4 {
+    animation: slide 1s ease-in-out infinite alternate;
+}
 
 
 /* ===== БЛОК C. Этап 5 — доступность ===== */
 /* Добавьте @media (prefers-reduced-motion: reduce),           */
 /* который отключает анимации у всех карточек                  */
 
-/* ваш медиазапрос здесь */
+@media (prefers-reduced-motion: reduce) {
+    .box {
+        animation: none;
+    }
+}
